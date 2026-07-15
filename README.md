@@ -21,7 +21,7 @@
 
 ```swift
 dependencies: [
-    .package(url: "<YOUR_GIT_URL>/AppLovin-MAX-Swift-Package-Chartboost.git", exact: "9120000.0.0"),
+    .package(url: "https://github.com/gfawnu/AppLovin-MAX-Swift-Package-Chartboost.git", exact: "9120000.0.0"),
 ]
 ```
 
