@@ -1,42 +1,40 @@
-# AppLovin MAX - Chartboost Mediation Adapter (临时 SPM 代理)
+# ⚠️ 已废弃 / Deprecated
 
-> **Disclaimer / 声明**
+> **本仓库已废弃，请勿继续使用。**
 >
-> Unofficial temporary SPM proxy. **Not affiliated with AppLovin or Chartboost.**
-> Binaries are downloaded from official URLs at build time; this repository does not redistribute SDK binaries.
-> Repository naming is for dependency identification only. Remove this repo when official SPM is available.
+> AppLovin MAX 官方已发布 Chartboost mediation adapter 的 Swift Package，请改用官方仓库：
 >
-> 非官方临时代理包，与 AppLovin、Chartboost 无任何关联。二进制仅在构建时从官方 URL 拉取，本仓库不上传 SDK 文件。官方发布 SPM 后请停用并改用官方包。
+> **https://github.com/AppLovin/AppLovin-MAX-Swift-Package-Chartboost**
 
-> **临时包**：AppLovin 官方发布 [AppLovin-MAX-Swift-Package-Chartboost](https://github.com/AppLovin) 后，请改用官方仓库。
+---
 
-合并了 `AppLovinMediationChartboostAdapter` 与 `ChartboostSDK`（Chartboost 无官方 SPM，SDK 二进制来自 S3）。
+This repository is **deprecated** and no longer maintained.
 
-## 要求
+AppLovin has published the official Chartboost mediation adapter for Swift Package Manager. Please migrate to:
 
-- iOS 13.0+
-- AppLovin MAX SDK 13.0.0+
+**https://github.com/AppLovin/AppLovin-MAX-Swift-Package-Chartboost**
 
-## 安装
+## 迁移 / Migration
+
+将 `Package.swift` 中的依赖替换为官方地址，并按 adapter 版本选择对应 tag（例如 adapter `9.13.0.0` → tag `9130000.0.0`）：
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/gfawnu/AppLovin-MAX-Swift-Package-Chartboost.git", exact: "9120000.0.0"),
+    .package(
+        url: "https://github.com/AppLovin/AppLovin-MAX-Swift-Package-Chartboost.git",
+        exact: "9130000.0.0"
+    )
 ]
 ```
 
-Product: `AppLovinMediationChartboostAdapter`  
-Target **Other Linker Flags** 添加 `-ObjC`。
+Product 名称不变：`AppLovinMediationChartboostAdapter`  
+Target **Other Linker Flags** 仍需添加 `-ObjC`。
 
-## 版本
+## 官方文档
 
-| Adapter | SPM tag |
-|---------|---------|
-| 9.12.0.0 | 9120000.0.0 |
+- [AppLovin MAX iOS Integration Guide](https://support.applovin.com/en/max/ios/overview/integration)
+- [Preparing mediated networks (SPM repos)](https://support.applovin.com/en/max/ios/preparing-mediated-networks)
 
-## 维护
+## 历史说明
 
-```bash
-bash scripts/update_checksums.sh   # 打印新 checksum，手动写入 Package.swift
-swift package resolve
-```
+本仓库曾为非官方临时代理包，在官方尚未提供 SPM 时合并 `AppLovinMediationChartboostAdapter` 与 `ChartboostSDK` 二进制。官方 SPM 已包含完整依赖，无需再使用本仓库。
